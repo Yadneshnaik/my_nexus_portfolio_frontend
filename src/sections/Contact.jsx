@@ -12,7 +12,7 @@ export default function Contact() {
     e.preventDefault()
     setState({ loading: true, message: '', error: false })
     try {
-      const base = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+      const base = import.meta.env.VITE_API_URL || 'https://my-nexus-portfolio-backend.onrender.com'
       const response = await fetch(`${base}/api/contact`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) })
       const data = await response.json()
       if (!response.ok) throw new Error(data.message || 'Unable to send message.')
