@@ -1,5 +1,6 @@
 import { Activity, UserRound, Cpu, Layers3, History, Radio, Github, Linkedin, Instagram, Menu, X , Palette} from 'lucide-react'
-import { profile } from '../data/portfolio'
+import { profile } from '../data/portfolio';
+import '../styles/sidebar.css';
 
 const nav = [
   ['home', 'SYS-01', 'Command Center', Activity],
@@ -16,7 +17,26 @@ export default function Sidebar({ active, onNavigate, mobileOpen, setMobileOpen 
     <button className="mobile-menu-btn" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle navigation">{mobileOpen ? <X /> : <Menu />}</button>
     {mobileOpen && <div className="mobile-scrim" onClick={() => setMobileOpen(false)} />}
     <aside className={`sidebar ${mobileOpen ? 'sidebar-open' : ''}`}>
-      <div className="brand-lockup"><div className="brand-icon">YN</div><div><strong>Yadnesh Naik</strong><small>PERSONAL OPERATING SYSTEM</small></div></div>
+      <div
+  className="brand-lockup"
+  onClick={() => onNavigate('home')}
+  role="button"
+  tabIndex={0}
+  onKeyDown={(e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onNavigate('home');
+    }
+  }}
+  title="Go to Home"
+>
+  <div className="brand-icon">YN</div>
+
+  <div>
+    <strong>Yadnesh Naik</strong>
+    <small>PERSONAL OPERATING SYSTEM</small>
+  </div>
+</div>
       <div className="side-label">NAVIGATION MODULES</div>
       <nav className="side-nav">
         {nav.map(([id, code, label, Icon]) => <button key={id} className={`nav-item ${active === id ? 'active' : ''}`} onClick={() => { onNavigate(id); setMobileOpen(false) }}>

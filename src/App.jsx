@@ -1,16 +1,17 @@
+
 import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
+
 import {
   Clock3,
   Maximize2,
-  Volume2,
-  VolumeX,
   ChevronRight
 } from 'lucide-react';
 
 import BootScreen from './components/BootScreen';
 import Sidebar from './components/Sidebar';
 import Terminal from './components/Terminal';
+import MusicPlayer from './components/MusicPlayer';
 
 import Home from './sections/Home';
 import About from './sections/About';
@@ -42,10 +43,9 @@ export default function App() {
   const [booted, setBooted] = useState(false);
   const [active, setActive] = useState('home');
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [sound, setSound] = useState(false);
   const [time, setTime] = useState(getTime());
 
-  const navigate = useCallback(id => {
+  const navigate = useCallback((id) => {
     setActive(id);
     setMobileOpen(false);
   }, []);
@@ -62,6 +62,8 @@ export default function App() {
 
   return (
     <div className="app-shell">
+
+      {/* Boot Screen */}
       <AnimatePresence>
         {!booted && (
           <BootScreen onComplete={() => setBooted(true)} />
@@ -73,6 +75,7 @@ export default function App() {
           <div className="ambient ambient-a" />
           <div className="ambient ambient-b" />
 
+          {/* Sidebar */}
           <Sidebar
             active={active}
             onNavigate={navigate}
@@ -80,8 +83,12 @@ export default function App() {
             setMobileOpen={setMobileOpen}
           />
 
+          {/* Main Content */}
           <main className="main-shell">
+
+            {/* Top Navigation */}
             <header className="topbar">
+
               <div className="breadcrumb">
                 <span>NEXUS</span>
                 <ChevronRight size={13} />
@@ -89,6 +96,7 @@ export default function App() {
               </div>
 
               <div className="topbar-right">
+
                 <span className="top-status">
                   <i className="pulse-dot" />
                   ALL SYSTEMS NOMINAL
@@ -99,44 +107,59 @@ export default function App() {
                   {time} IST
                 </span>
 
-                <button
-                  onClick={() => setSound(previous => !previous)}
-                  title="Toggle sound effects"
-                >
-                  {sound ? <Volume2 size={16} /> : <VolumeX size={16} />}
-                </button>
+                {/* Background Music Component */}
+                <MusicPlayer />
 
+                {/* Fullscreen Button */}
                 <button
-                  onClick={() => document.documentElement.requestFullscreen?.()}
-                  title="Fullscreen"
+                  onClick={() => {
+                    if (!document.fullscreenElement) {
+                      document.documentElement.requestFullscreen?.();
+                    } else {
+                      document.exitFullscreen?.();
+                    }
+                  }}
+                  title="Toggle fullscreen"
+                  aria-label="Toggle fullscreen"
                 >
                   <Maximize2 size={15} />
                 </button>
+
               </div>
             </header>
 
+            {/* Page Content */}
             <div className="content-frame">
+
               <div className="content-meta">
                 <span>PERSONAL OPERATING SYSTEM</span>
                 <span>GOA, INDIA / UTC +05:30</span>
               </div>
 
               <AnimatePresence mode="wait">
-                <Section key={active} onNavigate={navigate} />
+                <Section
+                  key={active}
+                  onNavigate={navigate}
+                />
               </AnimatePresence>
 
+              {/* Footer */}
               <footer className="main-footer">
                 <span>
                   © {new Date().getFullYear()} YADNESH NAIK / BUILT WITH CURIOSITY
                 </span>
+
                 <span>
                   DESIGNED TO EXPLORE <i className="pulse-dot" />
                 </span>
               </footer>
+
             </div>
           </main>
 
+          {/* Terminal */}
           <Terminal onNavigate={navigate} />
+
         </>
       )}
     </div>
