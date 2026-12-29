@@ -83,7 +83,7 @@ export default function Contact() {
     >
       <div className="section-heading">
         <div>
-          <span className="eyebrow">SYS-06 / SECURE CHANNEL</span>
+          <span className="eyebrow">SYS-07 / SECURE CHANNEL</span>
           <h2>OPEN A <em>CHANNEL</em></h2>
           <p>Have an opportunity, collaboration or interesting idea? Send a transmission.</p>
         </div>

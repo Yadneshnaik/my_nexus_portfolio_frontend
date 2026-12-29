@@ -1,4 +1,4 @@
-import { Activity, UserRound, Cpu, Layers3, History, Radio, Github, Linkedin, Instagram, Menu, X } from 'lucide-react'
+import { Activity, UserRound, Cpu, Layers3, History, Radio, Github, Linkedin, Instagram, Menu, X , Palette} from 'lucide-react'
 import { profile } from '../data/portfolio'
 
 const nav = [
@@ -7,8 +7,9 @@ const nav = [
   ['skills', 'SYS-03', 'Tech Arsenal', Cpu],
   ['projects', 'SYS-04', 'Mission Control', Layers3],
   ['experience', 'SYS-05', 'Mission Logs', History],
-  ['contact', 'SYS-06', 'Communication', Radio]
-]
+  ['work', 'SYS-06', 'Work Experience', Palette],
+  ['contact', 'SYS-07', 'Communication', Radio]
+];
 
 export default function Sidebar({ active, onNavigate, mobileOpen, setMobileOpen }) {
   return <>
